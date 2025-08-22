@@ -1,0 +1,30 @@
+/* Node is defined as
+class Node{
+    int data;
+    Node left;
+    Node right;
+    Node(int data){
+        this.data = data;
+        left=null;
+        right=null;
+    }
+}*/
+class Tree {
+    public ArrayList<Integer> diagonal(Node root) {
+        ArrayList<Integer> res=new ArrayList<>();
+        Queue<Node> q=new LinkedList<>();
+        q.add(root);
+        while(!q.isEmpty()){
+            Node temp=q.poll();
+            while(temp!=null){
+                if(temp.left!=null){
+                    q.add(temp.left);
+                }
+                res.add(temp.data);
+                temp=temp.right;
+            }
+        }
+        return res;
+        // add your code here.
+    }
+}

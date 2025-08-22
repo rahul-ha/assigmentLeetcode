@@ -1,0 +1,71 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+class Solution {
+    public static void inorder(TreeNode root,HashMap<TreeNode,TreeNode>map){
+        if(root==null)return;
+        
+        if(root.left!=null){
+            map.put(root.left,root);
+            
+        }
+        inorder(root.left,map);
+        if(root.right!=null){
+            map.put(root.right,root);
+           
+        }
+         inorder(root.right,map);
+    }
+    public static void bfs(TreeNode root,TreeNode target,int k,List<Integer>res,HashMap<TreeNode,TreeNode>map){
+         Queue<TreeNode> q=new LinkedList<>();
+          HashSet<Integer> visited=new HashSet<>();
+        //inoder(root,map);
+        q.add(target);
+        visited.add(target.val);
+        while(!q.isEmpty() && k-->0){
+            
+            //while(k-->0){
+                int n=q.size();
+                for(int i=0;i<n;i++){
+                TreeNode top=q.poll();
+                if(top.left!=null && !visited.contains(top.left.val)){
+                    q.add(top.left);
+                    visited.add(top.left.val);
+                }
+                 if(top.right!=null && !visited.contains(top.right.val)){
+                    q.add(top.right);
+                    visited.add(top.right.val);
+                }
+                if(map.containsKey(top) && !visited.contains(map.get(top).val)){
+                    q.add(map.get(top));
+                    visited.add(map.get(top).val);
+                }
+        
+            }
+        }
+            while(!q.isEmpty()){
+               
+                res.add(q.poll().val);
+            }
+
+            
+        }
+    
+    
+    public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
+        HashMap<TreeNode,TreeNode> map=new HashMap<>();
+       
+        List<Integer> res=new ArrayList<>();
+       
+        inorder(root,map);
+        
+        bfs(root,target,k,res,map);
+        return res; 
+    }
+}

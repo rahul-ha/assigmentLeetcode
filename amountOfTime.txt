@@ -1,0 +1,72 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public static void inorder(TreeNode root,HashMap<TreeNode,TreeNode>map){
+        if(root==null)return;
+        if(root.left!=null){
+            map.put(root.left,root);
+        }
+        inorder(root.left,map);
+        if(root.right!=null){
+            map.put(root.right,root);
+        }
+        inorder(root.right,map);
+    }
+    public static int bfs(TreeNode startnode,int k,HashMap<TreeNode,TreeNode>map){
+        HashSet<TreeNode> visit=new HashSet<>();
+        Queue<TreeNode> q= new LinkedList<>();
+        q.add(startnode);
+        visit.add(startnode);
+        while(!q.isEmpty()){
+            k++;
+            int n=q.size();
+            for(int i=0;i<n;i++){
+                TreeNode top=q.poll();
+                if(top.left!=null && !visit.contains(top.left)){
+                    q.add(top.left);
+                    visit.add(top.left);
+                }
+                if(top.right!=null && !visit.contains(top.right)){
+                    q.add(top.right);
+                    visit.add(top.right);
+                }
+                if(map.containsKey(top) && !visit.contains(map.get(top))){
+                    q.add(map.get(top));
+                    visit.add(map.get(top));
+                }
+            }
+        }
+        return k-1;
+
+    }
+    public static TreeNode find(TreeNode root,int start){
+        if(root==null)return root;
+        if(root.val==start)return root;
+        TreeNode left=find(root.left,start);
+        if(left!=null)return left;
+        return find(root.right,start);
+    }
+    public int amountOfTime(TreeNode root, int start) {
+        HashMap<TreeNode,TreeNode> map=new HashMap<>();
+       
+        //List<Integer> res=new ArrayList<>();
+        TreeNode startnode=find(root,start);
+       
+        inorder(root,map);
+        int k=0;
+        return bfs(startnode ,k,map);
+    }
+}
